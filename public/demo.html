@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crash-to-Care demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Crash-to-Care: demo</h1>
+    <p class="banner">DEMO MODE. The crash is simulated and the 112 and hospital notifications are mocks. The hospital file is placeholder data until verified. Nothing here reaches real services.</p>
+  </header>
+  <nav class="tabs">
+    <a class="tab link" href="./">Home</a>
+    <a class="tab link" href="app.html">Rider &amp; bystander</a>
+    <a class="tab link" href="dashboard.html">Alerts</a>
+    <span aria-current="page" class="tab active">Demo</span>
+    <a class="tab link" href="film.html">Walkthrough</a>
+    <a class="tab link" href="readiness.html">Hospitals</a>
+  </nav>
+
+  <main class="wide">
+    <div class="demo-grid">
+    <section class="panel">
+      <h2>Run a scenario</h2>
+      <p class="muted">Choose a scenario below. Let the timer finish to send a practice alert, or cancel it to test a false alarm.</p>
+      <div class="row">
+        <label>Cancel window
+          <select id="window">
+            <option value="5" selected>5 seconds (shortened for the demo)</option>
+            <option value="20">20 seconds (as in the real app)</option>
+          </select>
+        </label>
+        <button type="button" id="reset-btn">Clear demo alerts</button>
+      </div>
+      <div id="scenarios" class="row"></div>
+
+      <div id="run" class="card hidden">
+        <h3 id="run-title"></h3>
+        <p id="run-desc" class="small"></p>
+        <p id="countdown-line" class="hidden">Alert in <span id="countdown" class="countdown-inline">5</span> s <button type="button" id="cancel-btn">I'm OK, cancel</button></p>
+        <ol id="timeline"></ol>
+        <p id="total" class="ok hidden"></p>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Hospital screen (live)</h2>
+      <p class="muted"><span id="conn">Connecting...</span> The alert appears here before the patient arrives. Press "Mark received" to close the loop.</p>
+      <p id="empty" class="muted">No alerts yet. Run a scenario above.</p>
+      <div id="list"></div>
+    </section>
+    </div>
+    <section id="compare">
+      <h2>Compare baseline routes along the corridor</h2>
+      <p class="small">Simulation only. This fixed comparison ignores temporary diversions. Use Hospital status to see their effect. The map connects approximate positions with straight lines. It cannot provide directions.</p>
+      <div id="explorer" class="hidden">
+        <div class="row">
+          <label>Priority <select id="priority"><option>High</option><option>Medium</option></select></label>
+          <label>Crash location <select id="place"></select></label>
+          <button id="export" type="button">Download comparison CSV</button>
+        </div>
+        <div class="route-grid">
+          <svg id="route-map" viewBox="0 0 440 360" role="img" aria-label="Corridor overview"></svg>
+          <div id="route-detail" aria-live="polite"></div>
+        </div>
+      </div>
+      <h2>Nearest hospital versus the app's two-stage plan</h2>
+      <p class="warn" id="cmp-warning">Loading...</p>
+      <div id="cmp-summary"></div>
+      <details class="all-points">
+        <summary>Show every point along the road</summary>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Km</th><th>Near</th><th>Priority</th><th>Nearest hospital</th><th>App's plan</th><th>If driven straight to definitive care</th></tr></thead>
+        <tbody id="cmp-body"></tbody>
+      </table></div>
+      </details>
+    </section>
+    <section>
+      <details class="honest" open>
+        <summary>What is real and what is simulated</summary>
+
+
+      <div class="table-wrap"><table>
+        <thead><tr><th>Real (runs the same way outside the demo)</th><th>Simulated or placeholder</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Checking and cleaning the report; finding the place from GPS or highway km; merging duplicate reports; picking a hospital by the care needed; building the handover card; the live hospital screen; timing of each step.</td>
+            <td>The crash and sensor readings (typed in as presets); the 112 and hospital notifications (mocks); hospital capability and positions (placeholder, unverified); travel times (straight-line estimates); triage rule weights (placeholder, not clinically validated).</td>
+          </tr>
+          <tr>
+            <td colspan="2"><strong>The part that works on a real phone:</strong> ride mode with GPS and motion sensors, the cancel window, and the bystander alert, all on the Live app. Crash detection on a real phone is coded but not yet tested on one.</td>
+          </tr>
+        </tbody>
+      </table></div>
+
+      </details>
+    </section>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="dashboard.js"></script>
+  <script src="route-view.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

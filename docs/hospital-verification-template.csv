@@ -1,0 +1,7 @@
+id,name,date_called,person_role,casualty_24x7,doctor_in_casualty_at_night,surgeons_at_night,ct_24x7,blood_bank,icu_beds_ventilators,ot_at_night,official_level_or_taei,refers_severe_cases_to,typical_transfer_time_min,written_source_1,written_source_2,casualty_entrance_lat,casualty_entrance_lon,proposed_tier,verified_yes_no
+royapettah-gh,Government Royapettah Hospital,,,,,,,,,,,,,,,,,,
+rggh,Rajiv Gandhi Government General Hospital,,,,,,,,,,,,,,,,,,
+tambaram-gh,Tambaram Government Hospital,,,,,,,,,,,,,,,,,,
+chengalpattu-gh,Chengalpattu Government Hospital,,,,,,,,,,,,,,,,,,
+maduranthakam-gh,Maduranthakam government hospital,,,,,,,,,,,,,,,,,,
+tindivanam-gh,Tindivanam government hospital,,,,,,,,,,,,,,,,,,

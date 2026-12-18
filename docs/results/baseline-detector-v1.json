@@ -1,0 +1,79 @@
+{
+  "seedBase": 20271209,
+  "n": 10000,
+  "counts": {
+    "tp": 2379,
+    "fn": 1621,
+    "fp": 641,
+    "tn": 5359
+  },
+  "metrics": {
+    "sensitivity": 0.59475,
+    "precision": 0.7877483443708609,
+    "accuracy": 0.7738,
+    "falsePositiveRate": 0.10683333333333334
+  },
+  "falseNegativeCauses": {
+    "peakBelow4g": 611,
+    "speedBelow15": 183,
+    "tooMuchMovement": 799,
+    "other": 28
+  },
+  "falsePositiveSources": {
+    "Pothole then stop": 524,
+    "Pothole then stop (GPS lost)": 67,
+    "Pothole (GPS lost)": 50
+  },
+  "alertRatePerScenario": [
+    {
+      "scenario": "Motorcycle collision",
+      "alert": 594,
+      "total": 1000
+    },
+    {
+      "scenario": "Car collision",
+      "alert": 583,
+      "total": 1000
+    },
+    {
+      "scenario": "Collision / no response",
+      "alert": 593,
+      "total": 1000
+    },
+    {
+      "scenario": "Collision / network outage",
+      "alert": 609,
+      "total": 1000
+    },
+    {
+      "scenario": "Highway cruising",
+      "alert": 0,
+      "total": 1000
+    },
+    {
+      "scenario": "Speed breaker",
+      "alert": 0,
+      "total": 1000
+    },
+    {
+      "scenario": "Pothole",
+      "alert": 50,
+      "total": 1000
+    },
+    {
+      "scenario": "Sudden braking",
+      "alert": 0,
+      "total": 1000
+    },
+    {
+      "scenario": "Phone drop",
+      "alert": 0,
+      "total": 1000
+    },
+    {
+      "scenario": "Pothole then stop",
+      "alert": 591,
+      "total": 1000
+    }
+  ]
+}

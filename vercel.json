@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node tools/build-site.js",
+  "outputDirectory": "dist",
+  "functions": { "api/index.js": { "includeFiles": "data/*.json" } },
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/api/:endpoint(.+)", "destination": "/api?endpoint=:endpoint" }
+  ]
+}

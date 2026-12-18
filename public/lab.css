@@ -1,0 +1,29 @@
+.lab main{max-width:1020px;margin:auto;padding:24px 16px 64px}
+.lab h2{margin:0 0 8px;font-size:clamp(24px,4vw,36px);letter-spacing:-.035em}
+.topline,.controls,.actions,.info,.stats{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.topline{margin-bottom:18px}
+.lab .panel{margin-bottom:22px!important;padding:clamp(14px,3vw,28px)}
+.controls{align-items:end}
+.controls label{margin:0;font-size:14px}
+.controls label:first-child{flex:1;min-width:200px}
+.controls select,.controls button{margin:4px 0 0;height:50px}
+.instrument{background:#0b3034;border-radius:16px;color:white;padding:18px;margin:20px 0 14px}
+.info,.stats{font-size:14px}
+.info span,.stats span{flex:1}
+.info strong,.stats strong{font-size:clamp(18px,3vw,28px);display:block;font-variant-numeric:tabular-nums}
+.info span:first-child strong{color:#73edcc}
+.info span:nth-child(2) strong{color:#ffcf65}
+.lab canvas{display:block;width:100%;height:245px}
+#seek{width:100%;height:32px;accent-color:#ffcf65;margin:0}
+#status{font-weight:700;font-size:19px}
+#note,#progress{color:#405855;margin-bottom:18px}
+.actions{justify-content:start;margin:16px 0}
+.stats span{background:#e6f5ef;border-radius:10px;padding:14px;min-width:125px}
+.lab table{width:100%;border-collapse:collapse}
+.lab td,.lab th{text-align:left;padding:10px;border-bottom:1px solid var(--kerb)}
+.lab td{font-weight:bold;color:var(--sign)}
+.lab .bad{background:#fff0dc;color:#873612}
+#breakdown button{display:flex;text-align:left;justify-content:space-between;align-items:center;gap:8px;width:100%;margin-bottom:6px;font-size:15px}
+#breakdown button span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+#breakdown button:disabled{opacity:1;background:#f2f7f4;color:#465856}
+@media(max-width:620px){.controls>*{flex:1}.controls label:first-child{flex-basis:100%}.controls label:nth-child(2){flex:auto}.controls button{padding:6px;font-size:14px}.instrument{padding:12px}.info{gap:5px;font-size:12px}.info strong{font-size:16px}.actions>*{width:100%}.info span{min-width:0}.info span:nth-child(2){flex:1.35}.lab .stats span{min-width:105px}}

@@ -1,0 +1,86 @@
+{
+  "_status": "PLACEHOLDER. Nothing here is verified. Tiers come from undated news articles and my own guesses. Coordinates are approximate. Each row needs two sources for tier and 24x7 emergency status before the app may call it trauma-capable. Set verified to true only after that.",
+  "tiers": {
+    "definitive": "Can give definitive trauma care (surgery, ICU). Treated as Level I/II.",
+    "stabilisation": "Initial evaluation and stabilisation only. Treated as Level III.",
+    "unknown": "Capability not known. Never chosen as a destination when a known-capable option exists."
+  },
+  "hospitals": [
+    {
+      "id": "royapettah-gh",
+      "name": "Government Royapettah Hospital",
+      "lat": 13.0542,
+      "lon": 80.2638,
+      "tier": "definitive",
+      "emergency24x7": null,
+      "verified": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Government_Royapettah_Hospital"
+      ],
+      "note": "Named as a referral hospital for Tambaram-area cases in a news report (claim, unverified). | Wikipedia (secondary) describes a full-fledged emergency department under TAEI guidelines. Official level still to be confirmed."
+    },
+    {
+      "id": "rggh",
+      "name": "Rajiv Gandhi Government General Hospital",
+      "lat": 13.081,
+      "lon": 80.279,
+      "tier": "definitive",
+      "emergency24x7": null,
+      "verified": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Rajiv_Gandhi_Government_General_Hospital"
+      ],
+      "note": "Named as a referral hospital in the same report (claim, unverified). | Wikipedia (secondary) describes a full-fledged emergency department under TAEI guidelines. Official level still to be confirmed."
+    },
+    {
+      "id": "tambaram-gh",
+      "name": "Tambaram Government Hospital",
+      "lat": 12.9249,
+      "lon": 80.11,
+      "tier": "stabilisation",
+      "emergency24x7": null,
+      "verified": false,
+      "sources": [
+        "https://www.dtnext.in/news/chennai/tambaram-gh-to-get-trauma-care-centre"
+      ],
+      "note": "Report says it has only a stabilisation centre and a trauma centre was announced. Report is undated. Exact location unconfirmed."
+    },
+    {
+      "id": "chengalpattu-gh",
+      "name": "Chengalpattu Government Hospital",
+      "lat": 12.683,
+      "lon": 79.976,
+      "tier": "stabilisation",
+      "emergency24x7": null,
+      "verified": false,
+      "sources": [
+        "https://www.dtnext.in/news/chennai/exclusive-trauma-centre-to-be-set-up-at-chengalpattu-gh",
+        "https://kygcms.tn.gov.in/cms_migrated/document/GO/hfw_e_46_2022.pdf"
+      ],
+      "note": "Has a trauma ward; an exclusive trauma centre was 'soon expected'. Tier set to stabilisation until checked. | Search 13 Dec 2026: an exclusive trauma centre under the Tamil Nadu Accident and Emergency Care Initiative (TAEI, NHM) is reported as planned; the district-wise trauma plan (state order hfw_e_46_2022) maps ambulances to empanelled hospitals. Current level still needs a phone check."
+    },
+    {
+      "id": "maduranthakam-gh",
+      "name": "Maduranthakam Government Hospital",
+      "lat": 12.5055,
+      "lon": 79.888,
+      "tier": "unknown",
+      "emergency24x7": null,
+      "verified": false,
+      "sources": [],
+      "note": "Nothing known. To be checked. | Search 13 Dec 2026 found no source for its trauma level; keep as unknown until a phone check."
+    },
+    {
+      "id": "tindivanam-gh",
+      "name": "Tindivanam Government Hospital",
+      "lat": 12.2418,
+      "lon": 79.658,
+      "tier": "unknown",
+      "emergency24x7": null,
+      "verified": false,
+      "sources": [],
+      "note": "Nothing known. To be checked. | Search 13 Dec 2026 found no source for its trauma level; keep as unknown until a phone check."
+    }
+  ],
+  "_where_to_find_the_official_list": "tnhsp.org GO pages (https://tnhsp.org/pages/view/GOs_TNHSRP); TAEI Manual; the state Trauma Care steering committee. A health-policy document says 80 TAEI centres are mapped as Level 1, 2 and 3 but does not name them."
+}

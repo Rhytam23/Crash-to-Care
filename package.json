@@ -1,0 +1,11 @@
+{
+  "name": "crash-to-care",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hackathon prototype: crash detection, location, trauma-capable routing and a severity handover card. Not a medical device.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/"
+  },
+  "engines": { "node": ">=20" }
+}

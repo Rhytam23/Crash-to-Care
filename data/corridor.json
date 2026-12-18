@@ -1,0 +1,14 @@
+{
+  "_status": "PLACEHOLDER. Town coordinates are approximate and NOT verified. Chainage is measured along straight lines between these towns, so it is NOT the real NH km marker. Verify against a map before showing any km figure on a slide.",
+  "name": "Chennai to Tindivanam (GST Road, Chennai-Tiruchirappalli highway)",
+  "highway": "NH45 (name to be confirmed)",
+  "waypoints": [
+    { "name": "Guindy (Chennai)", "lat": 13.0067, "lon": 80.2206 },
+    { "name": "Tambaram", "lat": 12.9249, "lon": 80.1000 },
+    { "name": "Vandalur", "lat": 12.8923, "lon": 80.0810 },
+    { "name": "Guduvanchery", "lat": 12.8453, "lon": 80.0603 },
+    { "name": "Chengalpattu", "lat": 12.6819, "lon": 79.9888 },
+    { "name": "Maduranthakam", "lat": 12.5083, "lon": 79.8856 },
+    { "name": "Tindivanam", "lat": 12.2340, "lon": 79.6500 }
+  ]
+}

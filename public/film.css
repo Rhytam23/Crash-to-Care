@@ -1,0 +1,38 @@
+.film-page main { max-width: 1100px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0; }
+.controls label.inline { margin: 0 0 0 8px; }
+.controls input[type=checkbox] { display: inline-block; width: 22px; min-height: 22px; margin: 0 6px 0 0; }
+.clock { margin-left: auto; font: 700 28px var(--display); font-stretch: 85%; font-variant-numeric: tabular-nums; }
+.stage { background: var(--asphalt); color: #fff; border-radius: 10px; padding: 18px 22px 0; min-height: 520px; display: flex; flex-direction: column; overflow: hidden; }
+.steps-bar { display: flex; gap: 6px; list-style: none; margin: 0 0 22px; padding: 0; flex-wrap: wrap; }
+.steps-bar li { font: 600 13px var(--display); font-stretch: 90%; padding: 4px 10px; border-radius: 4px; background: #2a2f31; color: #9aa39d; }
+.steps-bar li.done { background: var(--sign-deep); color: #cfe6da; }
+.steps-bar li.now { background: var(--stone); color: var(--asphalt); }
+.scene { flex: 1; }
+.scene h2 { font-size: clamp(30px, 5vw, 52px); margin: 0 0 12px; }
+.caption { font-size: clamp(18px, 2.4vw, 26px); line-height: 1.35; max-width: 34em; margin: 0 0 18px; color: #e8efe9; }
+.detail { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.detail .tile { background: #23282a; border-left: 6px solid var(--stone); border-radius: 0 8px 8px 0; padding: 12px 14px; }
+.detail .tile.red { border-left-color: var(--crash); }
+.detail .tile.green { border-left-color: #6fd3a1; }
+.detail .tile h3 { margin: 0 0 4px; font-size: 15px; color: #b9c4bd; font-weight: 600; }
+.detail .tile p { margin: 0; font-size: 20px; line-height: 1.3; overflow-wrap: anywhere; }
+.detail .tile .big { font: 700 44px/1 var(--display); font-stretch: 85%; font-variant-numeric: tabular-nums; }
+.detail a { color: var(--stone); }
+.road { position: relative; height: 74px; margin: 20px -22px 0; background: #0f1112; }
+.road-line { position: absolute; left: 0; right: 0; top: 34px; height: 4px; background: repeating-linear-gradient(90deg, #fff 0 22px, transparent 22px 40px); opacity: .7; }
+.road-end { position: absolute; bottom: 6px; font-size: 12px; color: #9aa39d; }
+.road-end.start { left: 12px; }
+.road-end.end { right: 12px; }
+.pin { position: absolute; top: 18px; left: 0; width: 22px; height: 34px; margin-left: -11px; background: var(--stone); border-radius: 11px 11px 2px 2px; transition: left .8s ease; }
+.pin.crash { background: var(--crash); }
+@media (prefers-reduced-motion: reduce) { .pin { transition: none; } }
+
+.film-page.recording { background: #16181a; }
+.recording header, .recording nav, .recording .controls, .recording main > p { display:none; }
+.recording main.wide { max-width:none; margin:0; padding:0; }
+.recording .stage { padding: 32px 46px 0; min-height:100vh; }
+.recording .stage::before { content:'CRASH-TO-CARE    /    SIMULATION ONLY     •     Unverified hospital data'; color:var(--stone); font-weight:bold; letter-spacing:.08em; margin-bottom:24px; }
+.recording .road { margin-inline:-46px; }
+.recording .detail { margin-top:30px; }
+.recording .caption { max-width:42em; }

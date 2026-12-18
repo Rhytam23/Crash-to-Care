@@ -1,0 +1,39 @@
+# Private runtime records and local measurements
+/data/events*.json*
+/data/*.db*
+/data/*.csv
+/road.csv
+*.log
+sensor-log-*.csv
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.key
+*.jks
+*.keystore
+local.properties
+
+# Local tooling and internal draft notes
+.claude/
+CLAUDE.md
+/docs/submission-pack.md
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+node_modules/
+coverage/
+.gradle/
+build/
+*.class
+
+# Distribute installers and recordings separately
+*.apk
+*.aab
+*.zip
+*.webm
+*.mp4
+/dist/
+.vercel/

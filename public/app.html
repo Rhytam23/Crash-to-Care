@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crash-to-Care (prototype)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="has-callbar">
+  <header>
+    <h1>Crash-to-Care</h1>
+    <p class="banner">Prototype. Not for real emergencies. In an emergency, call <a href="tel:112">112</a> yourself. Alerts here go to a mock, not to real services.</p>
+  </header>
+
+  <nav class="tabs" aria-label="Mode">
+    <button type="button" data-tab="rider" class="tab active">Rider</button>
+    <button type="button" data-tab="bystander" class="tab">Help someone</button>
+    <a class="tab link" href="./">Home</a>
+    <a class="tab link" href="dashboard.html">Alerts</a>
+    <a class="tab link" href="demo.html">Demo</a>
+    <a class="tab link" href="film.html">Walkthrough</a>
+  </nav>
+
+  <main>
+    <section id="tab-rider">
+      <div class="ride-card">
+        <h2 id="ride-title">Ride mode: off</h2>
+        <p id="ride-status" class="muted">Ride mode is off.</p>
+        <label>Vehicle
+          <select id="vehicle">
+            <option value="two_wheeler">Two-wheeler</option>
+            <option value="car">Car</option>
+            <option value="unknown">Other</option>
+          </select>
+        </label>
+        <button type="button" id="ride-btn" class="primary big">Start ride mode</button>
+      </div>
+
+      <p class="warn">This page cannot call automatically. Keep it visible and the screen awake. Sound and vibration depend on your device. If nobody responds, the app asks nearby people to call.</p>
+      <details>
+        <summary>Need automatic emergency calling?</summary>
+        <p>Check the built-in crash detection settings on a compatible phone before travelling. The browser cannot enable this feature. Car crash detection may miss other types of accidents.</p>
+        <p><a href="https://support.apple.com/en-in/104959" target="_blank" rel="noopener noreferrer">Apple Crash Detection</a> · <a href="https://support.google.com/pixelphone/answer/7055029?hl=en-in" target="_blank" rel="noopener noreferrer">Google Pixel safety settings</a></p>
+      </details>
+      <button type="button" id="sound-test">Test alarm and voice</button>
+      <p class="small" role="status" id="sound-note">Plays a short practice sound. No calls or reports.</p>
+      <label>Emergency contact (optional, this tab only)
+        <input id="trusted" type="tel" autocomplete="off" placeholder="10-digit Indian mobile number">
+      </label>
+      <p class="small">A bystander can dial this contact from the SOS screen. Nothing is sent automatically.</p>
+      <ul class="ready" aria-label="Readiness">
+        <li><span class="dot" id="dot-gps"></span><span id="gps-status">Location: not started.</span></li>
+        <li><span class="dot" id="dot-sensor"></span><span id="sensor-status">Crash sensor: off.</span></li>
+        <li><span id="dot-link" class="dot"></span><span id="link-state" role="status">Checking practice server...</span></li>
+      </ul>
+
+      <details class="test" open>
+        <summary>Test without crashing</summary>
+        <label>Where
+          <select id="loc-source">
+            <option value="gps">My current location (demo location if no GPS)</option>
+            <option value="km">A point on the corridor (km from Chennai)</option>
+          </select>
+        </label>
+        <label id="km-wrap" class="hidden">Km along corridor
+          <input id="km" type="number" min="0" step="0.5" value="56" inputmode="decimal">
+          <span id="km-hint" class="muted"></span>
+        </label>
+        <label>Severity preset (typed-in values, not measured)
+          <select id="severity">
+            <option value="low">Low preset: 25 km/h, 4.5 g</option>
+            <option value="medium">Medium preset: 50 km/h, 7 g</option>
+            <option value="high" selected>High preset: 80 km/h, 11 g, unconscious (assumed)</option>
+          </select>
+        </label>
+        <p class="muted">In a real crash, speed comes from GPS and impact force from the phone's motion sensor. "Unconscious" cannot be sensed: it would come from a bystander's answer.</p>
+        <button type="button" id="sim-btn" class="danger">Simulate crash</button>
+      </details>
+
+      <details>
+        <summary>Sensor testing and data log (for tuning)</summary>
+        <p class="muted">Ride mode records movement (about the last 3 minutes at 60 readings a second). Tag what you are doing, then download the log and replay it with <code>node tools/replay.js</code>.</p>
+
+        <label class="check"><input type="checkbox" id="bench"> Bench test mode: ignore speed so a staged drop onto a cushion can trigger. Never ride with this on.</label>
+
+        <label>What are you doing now?
+          <select id="label">
+            <option value="normal_ride">Normal ride</option>
+            <option value="pothole">Pothole or speed bump</option>
+            <option value="hard_brake">Hard braking</option>
+            <option value="phone_drop_rest">Phone dropped while standing still</option>
+            <option value="staged_impact">Staged impact onto a cushion (bench mode)</option>
+          </select>
+        </label>
+        <div class="row">
+          <button type="button" id="label-btn">Start tagging</button>
+          <span id="label-status" class="muted">Not tagging.</span>
+        </div>
+        <p class="warn">Safety: staged tests are drops from a low height onto a cushion or bed, with the phone in a case. Nobody rides into anything, ever.</p>
+
+        <button type="button" id="export-btn">Download sensor log (CSV)</button>
+      </details>
+    </section>
+
+    <section id="tab-bystander" class="hidden">
+      <label>Language
+        <select id="language">
+          <option value="en">English</option><option value="ta">தமிழ்</option>
+          <option value="hi">हिन्दी</option><option value="or">ଓଡ଼ିଆ</option>
+        </select>
+      </label>
+      <h2>Help someone</h2>
+      <p>Practice reporting a crash. This only sends a report to the demo server.</p>
+
+      <h3>1. Where are they?</h3>
+      <div class="row">
+        <button type="button" id="by-gps">Use my location</button>
+        <span id="by-loc" class="muted">Not set.</span>
+      </div>
+      <label><span id="km-label">Or enter the km on the corridor</span>
+        <input id="by-km" type="number" min="0" step="0.5" inputmode="decimal" placeholder="e.g. 56">
+      </label>
+
+      <h3>2. Are they awake and talking?</h3>
+      <div class="choices" data-q="conscious">
+        <button type="button" data-v="true">Yes</button>
+        <button type="button" data-v="false">No</button>
+        <button type="button" data-v="null">Not sure</button>
+      </div>
+
+      <h3>3. Is there heavy bleeding?</h3>
+      <div class="choices" data-q="bleeding">
+        <button type="button" data-v="true">Yes</button>
+        <button type="button" data-v="false">No</button>
+        <button type="button" data-v="null">Not sure</button>
+      </div>
+
+      <h3>How many people are hurt?</h3>
+      <div class="choices" data-q="people">
+        <button type="button" data-v="1">1</button>
+        <button type="button" data-v="2">2</button>
+        <button type="button" data-v="3">3 or more</button>
+      </div>
+
+      <button type="button" id="by-send" class="danger">Send demo report</button>
+      <p id="by-error" class="error"></p>
+    </section>
+
+    <section id="pending-reports" class="hidden" aria-live="polite">
+      <h3>Delivery unconfirmed</h3>
+      <p>Kept in this tab for five minutes. Retry when connected. Closing or reloading clears these reports. No emergency service is contacted.</p>
+      <div id="retry-list"></div>
+    </section>
+    <section id="result" class="hidden" aria-live="polite"></section>
+  </main>
+
+  <div class="callbar">
+    <button type="button" id="manual-sos">SOS</button>
+    <a class="callbtn" href="tel:112">112 Emergency</a>
+    <a class="callbtn highway" href="tel:1033">1033 Highway</a>
+  </div>
+
+  <dialog id="overlay" aria-labelledby="ov-title">
+    <h2 id="ov-title" tabindex="-1">Possible crash</h2>
+    <p id="sos-state" role="status"></p>
+    <ul id="sos-status" class="sos-status" aria-label="Alert status" aria-live="polite">
+      <li><span class="k">Why</span><span id="st-detect" data-tone="">Opened manually.</span></li>
+      <li><span class="k">GPS</span><span id="st-gps" data-tone="">Checking.</span></li>
+      <li><span class="k">Network</span><span id="st-net" data-tone="">Checking.</span></li>
+      <li><span class="k">Report</span><span id="st-delivery" data-tone="">Not sent yet.</span></li>
+      <li><span class="k">Take them to</span><span id="st-dest" data-tone="">Chosen by the server once the report arrives.</span></li>
+    </ul>
+    <div id="sos-clock">
+      <p id="countdown" class="countdown">20</p>
+      <button type="button" id="ok-btn" class="primary big">I'm OK, cancel</button>
+    </div>
+    <div id="sos-actions">
+      <a class="callbtn" href="tel:112">Call 112 · Emergency</a>
+      <a class="callbtn highway" href="tel:1033">Call 1033 · National Highways</a>
+      <a class="callbtn hidden" id="trusted-call">Call emergency contact</a>
+      <p id="sos-location"></p>
+      <button type="button" id="share-location" class="hidden">Share GPS location</button>
+    </div>
+    <button type="button" id="close-sos" class="hidden">Dismiss SOS screen</button>
+  </dialog>
+
+  <script src="delivery.js"></script>
+  <script src="sos.js"></script>
+  <script src="shared.js"></script>
+  <script src="detector-core.js"></script>
+  <script src="sensor.js"></script>
+  <script src="app.js"></script>
+  <script src="languages.js"></script>
+  <script src="app-ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Simulation Lab | Crash-to-Care</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body class="lab">
+<header><h1>Crash-to-Care</h1><p class="banner">Synthetic data only. No phone sensors, emergency calls or live dispatch.</p></header>
+<nav class="tabs" aria-label="Pages">
+<a class="tab" href="./">Home</a><span class="tab active" aria-current="page">Simulation Lab</span><a class="tab" href="demo.html">Dispatch demo</a>
+</nav>
+<main class="wide">
+<div class="topline"><div><h2>Simulation Lab</h2><p>Watch a single journey or evaluate 10,000 short sensor clips.</p></div><a href="#batch">Jump to batch tests &darr;</a></div>
+<section class="panel">
+<div class="controls">
+<label>Scenario<select id="scenario"></select></label>
+<label>Playback<select id="pace"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+<button class="primary" id="play">Play trace</button><button id="reset">Reset</button>
+</div>
+<div class="instrument">
+<div class="info"><span>Speed <strong id="speed"></strong></span><span>Acceleration <strong id="force"></strong></span><span>Elapsed <strong id="clock"></strong></span></div>
+<canvas id="chart" height="245" role="img" aria-label="Speed and total acceleration over nine seconds. The vertical marker shows the current sample."></canvas>
+<input id="seek" type="range" min="0" max="450" value="0" aria-label="Trace sample">
+</div>
+<div id="status" role="status"></div>
+<p id="note"></p>
+<button id="trace">Export sensor CSV</button>
+</section>
+<section id="batch" class="panel">
+<h2>Batch test</h2>
+<p>1,000 clips per scenario. Compare Android detector decisions against the assigned synthetic labels. The test includes difficult cases and missing GPS fixes.</p>
+<div class="actions"><button class="primary" id="run">Run 10,000 clips</button><button id="download" disabled>Download results CSV</button><button id="report" disabled>Save report</button></div>
+<p id="progress" role="status">Ready · Fixed seed 20271209 · 50 Hz</p>
+<div id="results" hidden>
+<div class="stats" id="stats"></div>
+<h3>Confusion matrix</h3>
+<table><thead><tr><th>Assigned label</th><th>Alert</th><th>No alert</th></tr></thead>
+<tbody><tr><th>Collision</th><td id="tp"></td><td id="fn" class="bad"></td></tr><tr><th>Ordinary</th><td id="fp" class="bad"></td><td id="tn"></td></tr></tbody></table>
+<h3>Inspect the errors</h3>
+<p>Choose a row to replay its first missed collision or false alarm.</p><div id="breakdown"></div>
+</div>
+<p class="small">Nine-second synthetic clips with one assigned event per clip. Results depend on the invented distribution. They cannot establish road accuracy, false alarms per hour, clinical benefit or dispatch time. The network outage is a separate delivery exercise on Android.</p>
+</section>
+</main>
+<script src="detector-core.js"></script><script src="lab-engine.js"></script><script src="lab.js"></script>
+</body>
+</html>

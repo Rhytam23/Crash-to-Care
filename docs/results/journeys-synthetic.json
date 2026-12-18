@@ -1,0 +1,75 @@
+{
+  "hours": 20,
+  "seeds": 5,
+  "rows": [
+    {
+      "detector": "v1 (original rules)",
+      "profile": "city",
+      "rideHours": 100,
+      "falseAlerts": 220,
+      "perHour": 2.2,
+      "causes": {
+        "phoneHandling": 9,
+        "pothole": 41,
+        "potholeBeforeStop": 170
+      }
+    },
+    {
+      "detector": "v1 (original rules)",
+      "profile": "highway",
+      "rideHours": 100,
+      "falseAlerts": 91,
+      "perHour": 0.91,
+      "causes": {
+        "potholeBeforeStop": 83,
+        "pothole": 8
+      }
+    },
+    {
+      "detector": "v2 (default)",
+      "profile": "city",
+      "rideHours": 100,
+      "falseAlerts": 220,
+      "perHour": 2.2,
+      "causes": {
+        "phoneHandling": 9,
+        "pothole": 41,
+        "potholeBeforeStop": 170
+      }
+    },
+    {
+      "detector": "v2 (default)",
+      "profile": "highway",
+      "rideHours": 100,
+      "falseAlerts": 91,
+      "perHour": 0.91,
+      "causes": {
+        "potholeBeforeStop": 83,
+        "pothole": 8
+      }
+    },
+    {
+      "detector": "v2 + strict GPS-lost stillness",
+      "profile": "city",
+      "rideHours": 100,
+      "falseAlerts": 220,
+      "perHour": 2.2,
+      "causes": {
+        "phoneHandling": 9,
+        "pothole": 41,
+        "potholeBeforeStop": 170
+      }
+    },
+    {
+      "detector": "v2 + strict GPS-lost stillness",
+      "profile": "highway",
+      "rideHours": 100,
+      "falseAlerts": 91,
+      "perHour": 0.91,
+      "causes": {
+        "potholeBeforeStop": 83,
+        "pothole": 8
+      }
+    }
+  ]
+}

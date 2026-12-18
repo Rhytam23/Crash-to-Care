@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crash-to-Care dashboard (prototype)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Crash-to-Care: hospital and dispatcher view</h1>
+    <p class="banner">Prototype with mock notifications and unverified pilot hospital data. Nothing here reaches real services.</p>
+  </header>
+  <nav class="tabs">
+    <a class="tab link" href="./">Home</a>
+    <a class="tab link" href="app.html">Rider &amp; bystander</a>
+    <span aria-current="page" class="tab active">Alerts</span>
+    <a class="tab link" href="demo.html">Demo</a>
+    <a class="tab link" href="film.html">Walkthrough</a>
+    <span id="conn" class="conn" role="status">Connecting...</span>
+    <a class="tab link" href="readiness.html">Hospitals</a>
+  </nav>
+  <main class="wide">
+    <h2>Incoming alerts</h2>
+    <div id="empty" class="empty-state">
+      <strong>No practice alerts yet</strong>
+      <p class="muted">Run a scenario and return here to review the incident.</p>
+      <a class="button primary" href="demo.html">Open scenarios</a>
+    </div>
+    <div id="list"></div>
+  </main>
+  <script src="shared.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

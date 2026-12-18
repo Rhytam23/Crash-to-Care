@@ -1,0 +1,19 @@
+{
+  "note": "SYNTHETIC. Real client retry code and real server; injected network conditions (5% no connection, 7% slow 1.5-4 s).  Real wall-clock time, including real retry waits (1 s, 2 s, 4 s).",
+  "runs": 100,
+  "delivered": 100,
+  "failedAfterRetries": 0,
+  "attemptsMean": 1.07,
+  "sendToServerMs": {
+    "p50": 202,
+    "p95": 3054,
+    "max": 3694
+  },
+  "impactToServerMs": {
+    "detectionS": 4,
+    "cancelWindowS": 20,
+    "p50": 24202,
+    "p95": 27054,
+    "max": 27694
+  }
+}

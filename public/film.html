@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crash-to-Care: demo film</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="film.css">
+</head>
+<body class="film-page">
+  <header>
+    <h1>Crash-to-Care: demo film</h1>
+    <p class="banner">DEMO MODE. The crash is simulated. The 112 and hospital notifications are mocks. Hospital data is placeholder data until verified. Nothing here reaches real services.</p>
+  </header>
+  <nav class="tabs">
+    <a class="tab link" href="./">Home</a>
+    <a class="tab link" href="app.html">Live app</a>
+    <a class="tab link" href="dashboard.html">Hospital screen</a>
+    <a class="tab link" href="demo.html">Demo</a>
+    <span class="tab active">Film</span>
+  </nav>
+
+  <main class="wide">
+    <section class="controls" aria-label="Film controls">
+      <button type="button" id="play" class="primary">Play film</button>
+      <button type="button" id="pause" disabled>Pause</button>
+      <button type="button" id="skip" disabled>Next scene</button>
+      <button type="button" id="restart" disabled>Restart</button>
+      <label class="check inline"><input type="checkbox" id="mins"> Show placeholder minutes</label>
+      <span id="clock" class="clock" aria-live="off">0:00</span>
+    </section>
+
+    <section id="stage" class="stage" aria-live="polite">
+      <ol id="steps" class="steps-bar"></ol>
+      <div class="scene">
+        <h2 id="scene-title">Press Play film to start</h2>
+        <p id="caption" class="caption">A 2 minute walkthrough that runs on this server, from this repository. Turn off "Show placeholder minutes" before recording.</p>
+        <div id="detail" class="detail"></div>
+      </div>
+      <div class="road" aria-hidden="true">
+        <div class="road-line"></div>
+        <div id="pin" class="pin"></div>
+        <span class="road-end start">Chennai</span>
+        <span class="road-end end">Tindivanam</span>
+      </div>
+    </section>
+    <p class="small">Tip: record this page with the screen recorder in your phone or Windows (Win+Alt+R). Speak the caption lines as the voice-over. Say clearly that the crash and the alerts are simulated.</p>
+  </main>
+  <script src="shared.js"></script>
+  <script src="film.js"></script>
+</body>
+</html>

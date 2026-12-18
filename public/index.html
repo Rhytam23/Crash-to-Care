@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crash-to-Care: the right hospital, not just the nearest</title>
+  <meta name="description" content="Explore a simulated crash report, compare hospital routes and review a practice handover.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="landing">
+  <header>
+    <h1>Crash-to-Care</h1>
+    <p class="banner">Practice only. No emergency service is notified. In an emergency, call <a href="tel:112">112</a>.</p>
+  </header>
+  <nav class="tabs" aria-label="Pages">
+    <span aria-current="page" class="tab active">Home</span>
+    <a class="tab link" href="demo.html">Demo</a>
+    <a class="tab link" href="film.html">Walkthrough</a>
+    <a class="tab link" href="app.html">Rider &amp; bystander</a>
+    <a class="tab link" href="dashboard.html">Alerts</a>
+    <a class="tab link" href="readiness.html">Hospitals</a>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="inner welcome">
+        <div>
+          <p class="eyebrow">Chennai &nbsp; / &nbsp; Tindivanam &nbsp; &middot; &nbsp; GST Road</p>
+          <h2>After a crash, <span>which hospital?</span></h2>
+          <p class="lead">The closest hospital may need to transfer the patient. Try a simulated crash and compare the time to each stage of care.</p>
+          <div class="cta">
+            <a class="button primary" href="lab.html">Simulation Lab &nbsp; &rarr;</a>
+            <a class="button" href="demo.html">Dispatch demo</a>
+          </div>
+        </div>
+        <div class="roles">
+          <h3>Choose your role</h3>
+          <a href="app.html"><span class="role-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="M5 16l4-8h6l4 8M8 10l5 6H5M13 16l3-6M6 6h4M14 5h3l1 3"/></svg></span><span><strong>Rider</strong>Try motion detection</span></a>
+          <a href="app.html#bystander"><span class="role-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/></svg></span><span><strong>Bystander</strong>Practise reporting a crash</span></a>
+          <a href="dashboard.html"><span class="role-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10M7 12h10"/></svg></span><span><strong>Hospital team</strong>Review practice alerts</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="corridor" id="corridor" aria-labelledby="corridor-title">
+      <div class="inner">
+        <div class="corridor-head">
+          <h3 id="corridor-title">Move the crash marker</h3>
+          <div class="km" id="km-out" aria-live="polite">km 64</div>
+        </div>
+        <p class="note">Scenario: an unresponsive rider. Move the slider to compare estimated routes using unverified hospital data.</p>
+        <p id="map-status" role="status"></p>
+        <button type="button" id="map-retry" hidden>Reload map</button>
+        <div class="strip" id="strip" role="img" aria-label="Map of the highway with hospitals and the crash position"></div>
+        <div class="slider-wrap">
+          <label for="km-slider">Crash position along the road
+            <input id="km-slider" disabled type="range" min="0" max="104" step="8" value="64">
+          </label>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span class="l-def">Definitive trauma care</span>
+          <span class="l-stab">Stabilises only</span>
+          <span class="l-unk">Capability not known</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="inner">
+        <div class="compare" id="compare" aria-live="polite">
+          <div id="col-nearest"></div>
+          <div id="col-ours" class="ours"></div>
+        </div>
+        <p class="verdict" id="verdict"></p>
+        <p class="small" id="cmp-warning"></p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="inner">
+        <h2>From impact to a prepared hospital</h2>
+        <ol class="steps">
+          <li><strong>The phone notices.</strong> A hard impact, then stillness, while moving fast. The rider gets 20 seconds to say they are fine.</li>
+          <li><strong>The alert goes out.</strong> Exact position (or highway marker), vehicle and what is known about the patient. With no data signal, a short coded SMS carries the same facts.</li>
+          <li><strong>The route is chosen.</strong> The nearest hospital that can stabilise first. For serious cases the second hospital for definitive care is named, or the patient goes straight there if that costs little extra time.</li>
+          <li><strong>The hospital is ready.</strong> A card shows where, how bad, and the plan. A bystander can raise the same alert for someone else.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band status">
+      <div class="inner">
+        <h2>What is real, and what is not yet</h2>
+        <ul>
+          <li><strong>Mock:</strong> the 112 call and hospital notifications. Nothing real is ever sent.</li>
+          <li><strong>Placeholder:</strong> hospital capability and positions, until two sources confirm each one.</li>
+          <li><strong>Not clinically validated:</strong> the severity hint and the two-stage rule. Clinician review is the next step.</li>
+          <li><strong>Untested on hardware:</strong> crash detection runs on synthetic data; a real phone test is still to do.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="inner">
+        <h2>Explore</h2>
+        <div class="links">
+          <a href="demo.html"><strong>Demo</strong><span>Three scenarios with a timeline of each step</span></a>
+          <a href="app.html"><strong>Rider &amp; bystander</strong><span>Ride mode, cancel window, bystander report</span></a>
+          <a href="dashboard.html"><strong>Alerts</strong><span>Alerts arriving live, with Mark received</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="landing.js"></script>
+</body>
+</html>

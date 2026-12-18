@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hospital status | Crash-to-Care</title><link rel="stylesheet" href="styles.css">
+</head><body>
+<header><h1>Hospitals</h1><p class="banner">Local exercise only. Unverified data. No real dispatch or hospital connection.</p></header>
+<nav class="tabs"><a class="tab link" href="./">Home</a><a class="tab link" href="demo.html">Demo</a>
+<a class="tab link" href="dashboard.html">Alerts</a><span aria-current="page" class="tab active">Hospitals</span></nav>
+<main class="wide">
+<h2>What if the first hospital stops accepting arrivals?</h2>
+<p>Try km 68 at high priority. Select the first stop, choose Diversion and publish with its code from the server terminal. Compare both routes below.</p>
+<div class="row"><label>Approximate corridor km<input id="km" type="number" min="0" value="68" step="0.1"></label>
+<label>Priority<select id="level"><option>High</option><option>Medium</option></select></label>
+<span id="sync" role="status">Loading...</span></div>
+<div class="route-grid" id="plans" aria-live="polite"></div>
+<div class="demo-grid">
+<section class="panel"><h2>Facility update</h2>
+<form id="report">
+<label>Hospital<select id="facility" required></select></label>
+<label>Emergency arrivals<select id="accept" required><option value="">Choose status</option><option value="yes">Accepting</option><option value="no">Diversion</option></select></label>
+<label>Available ICU beds<input id="beds" type="number" min="0" max="999" required></label>
+<div class="row"><label>Specialist available<select id="specialist" required><option value="">Select</option><option>Yes</option><option>No</option></select></label>
+<label>Equipment ready<select id="equipment" required><option value="">Select</option><option>Yes</option><option>No</option></select></label></div>
+<label>Facility code from npm start<input type="password" id="code" autocomplete="off" required></label>
+<div class="row"><button class="primary" id="publish" disabled>Publish status</button>
+<button type="button" id="reload">Reload fields</button></div>
+<p role="status" id="message"></p></form></section>
+<section class="panel"><h2>Corridor directory</h2><div id="directory"></div></section>
+</div>
+<p class="warn">Baseline uses the example directory until a report arrives. Diversions and reports older than 15 minutes are excluded from new simulations. Resource counts are for display only. Restarting the server restores the baseline. Existing alerts and the comparison CSV stay unchanged.</p>
+</main><script src="shared.js"></script><script src="readiness.js"></script></body></html>
