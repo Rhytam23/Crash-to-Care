@@ -256,8 +256,6 @@ The Android app needs JDK 21 and the Android SDK. See [mobile/README.md](mobile/
 
 **Rhytam Biswas · Shristi Choudhary · Pranav Pal · Deboborni Roy**
 
-Repository maintained by [Rhytam23](https://github.com/Rhytam23) and [Shristi-LG](https://github.com/Shristi-LG).
-
 ## Read more
 
 | Document | What is inside |
