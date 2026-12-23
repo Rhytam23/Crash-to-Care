@@ -5,7 +5,7 @@
   "description": "Hackathon prototype: crash detection, location, trauma-capable routing and a severity handover card. Not a medical device.",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test test/"
+    "test": "node --test"
   },
   "engines": { "node": ">=20" }
 }
